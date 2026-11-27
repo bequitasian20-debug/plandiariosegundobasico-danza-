@@ -1,0 +1,1371 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Colegio Montano Cortijo - Pizarra Digital de Planificaciones • Danza (Segundo Básico)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600;1,700;1,800&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            montano: {
+              navy: '#15368A',
+              darkNavy: '#0F2766',
+              mediumBlue: '#3B66B3',
+              hoverBlue: '#2F5599',
+              gold: '#FACC15',
+              goldHover: '#EAB308',
+              bg: '#F1F5F9',
+              text: '#334155',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #F1F5F9;
+      color: #334155;
+    }
+
+    /* Tarjeta institucional */
+    .montano-card {
+      background-color: #FFFFFF;
+      border-radius: 12px;
+      border-left: 6px solid #15368A;
+      box-shadow: 0 4px 14px rgba(15, 39, 102, 0.08);
+    }
+
+    /* Pestañas estilo carpeta institucional */
+    .tab-btn {
+      border-top-left-radius: 8px;
+      border-top-right-radius: 8px;
+      border-bottom-left-radius: 4px;
+      border-bottom-right-radius: 4px;
+      font-weight: 700;
+      font-style: italic;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      transition: all 0.2s ease;
+    }
+
+    .tab-active {
+      background-color: #FACC15;
+      color: #15368A;
+      border-bottom: 4px solid #15368A;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .tab-inactive {
+      background-color: #3B66B3;
+      color: #FFFFFF;
+      border-bottom: 4px solid transparent;
+    }
+
+    .tab-inactive:hover {
+      background-color: #2F5599;
+    }
+
+    /* Estilos de impresión limpios */
+    @media print {
+      body {
+        background-color: #FFFFFF !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .montano-card {
+        box-shadow: none !important;
+        border: 1px solid #CBD5E1;
+        border-left: 6px solid #15368A !important;
+        break-inside: avoid;
+        margin-bottom: 1.5rem;
+      }
+      header {
+        background-color: #15368A !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ENCABEZADO INSTITUCIONAL SUPERIOR -->
+  <header class="bg-[#15368A] text-white shadow-md sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-col lg:flex-row items-center justify-between gap-3">
+      
+      <!-- Izquierda: Escudo Oficial y Nombre del Colegio -->
+      <div class="flex items-center gap-3.5 w-full lg:w-auto justify-center lg:justify-start">
+        <div class="flex-shrink-0 bg-white rounded-xl px-2 py-1.5 shadow-md border border-white/90 flex items-center justify-center" style="width: 72px; height: 82px;">
+          <svg viewBox="0 0 240 276" class="w-full h-full overflow-visible" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Escudo Oficial Colegio Montano Cortijo">
+            <defs>
+              <linearGradient id="cmcOuterBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#0284C7"/>
+                <stop offset="50%" stop-color="#0A4D9C"/>
+                <stop offset="100%" stop-color="#1E40AF"/>
+              </linearGradient>
+              <linearGradient id="cmcGoldFill" x1="20%" y1="5%" x2="80%" y2="95%">
+                <stop offset="0%" stop-color="#FEF08A"/>
+                <stop offset="35%" stop-color="#FACC15"/>
+                <stop offset="80%" stop-color="#F59E0B"/>
+                <stop offset="100%" stop-color="#D97706"/>
+              </linearGradient>
+              <linearGradient id="cmcRibbonBlue" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#07255A"/>
+                <stop offset="28%" stop-color="#0B3B82"/>
+                <stop offset="50%" stop-color="#10408A"/>
+                <stop offset="72%" stop-color="#0B3B82"/>
+                <stop offset="100%" stop-color="#07255A"/>
+              </linearGradient>
+              <filter id="cmcShadow" x="-12%" y="-12%" width="124%" height="124%">
+                <feDropShadow dx="0" dy="2" stdDeviation="2.2" flood-color="#07255A" flood-opacity="0.28"/>
+              </filter>
+              <path id="cmcRibbonCurve" d="M 30,174 Q 120,204 210,174"/>
+            </defs>
+
+            <path d="M 32,18 Q 120,34 208,18 L 208,120 C 208,176 158,208 120,222 C 82,208 32,176 32,120 Z"
+                  fill="url(#cmcOuterBlue)" filter="url(#cmcShadow)"/>
+            <path d="M 40,27 Q 120,42 200,27 L 200,119 C 200,169 154,199 120,212 C 86,199 40,169 40,119 Z"
+                  fill="#FFFFFF"/>
+            <path d="M 46,34 Q 120,48 194,34 L 194,118 C 194,163 151,191 120,203 C 89,191 46,163 46,118 Z"
+                  fill="#B45309"/>
+            <path d="M 49,37 Q 120,50 191,37 L 191,117 C 191,160 150,187 120,199 C 90,187 49,160 49,117 Z"
+                  fill="url(#cmcGoldFill)"/>
+            <path d="M 52,40 Q 120,52 188,40 L 188,88 Q 120,104 52,88 Z"
+                  fill="#FEF9C3" opacity="0.45"/>
+
+            <g filter="url(#cmcShadow)" transform="translate(0, 2) rotate(-2.5 120 112)">
+              <g fill="#0A4D9C" stroke="#0A4D9C" stroke-width="11" stroke-linejoin="miter" stroke-miterlimit="3">
+                <path d="M 111,88 L 111,72 L 99,64 L 68,64 L 56,74 L 56,130 L 68,140 L 99,140 L 111,132 L 111,116 L 93,116 L 93,124 L 74,124 L 74,80 L 93,80 L 93,88 Z"/>
+                <path d="M 121,140 L 121,64 L 139,64 L 154,96 L 169,64 L 187,64 L 187,140 L 169,140 L 169,95 L 154,124 L 139,95 L 139,140 Z"/>
+              </g>
+              <g fill="#FFFFFF" stroke="#FFFFFF" stroke-width="5.5" stroke-linejoin="miter" stroke-miterlimit="3">
+                <path d="M 111,88 L 111,72 L 99,64 L 68,64 L 56,74 L 56,130 L 68,140 L 99,140 L 111,132 L 111,116 L 93,116 L 93,124 L 74,124 L 74,80 L 93,80 L 93,88 Z"/>
+                <path d="M 121,140 L 121,64 L 139,64 L 154,96 L 169,64 L 187,64 L 187,140 L 169,140 L 169,95 L 154,124 L 139,95 L 139,140 Z"/>
+              </g>
+              <g fill="#0A4D9C">
+                <path d="M 111,88 L 111,72 L 99,64 L 68,64 L 56,74 L 56,130 L 68,140 L 99,140 L 111,132 L 111,116 L 93,116 L 93,124 L 74,124 L 74,80 L 93,80 L 93,88 Z"/>
+                <path d="M 121,140 L 121,64 L 139,64 L 154,96 L 169,64 L 187,64 L 187,140 L 169,140 L 169,95 L 154,124 L 139,95 L 139,140 Z"/>
+              </g>
+            </g>
+
+            <g filter="url(#cmcShadow)">
+              <polygon points="18,148 44,158 38,180 15,168" fill="#051B42"/>
+              <polygon points="222,148 196,158 202,180 225,168" fill="#051B42"/>
+              <path d="M 18,148 Q 120,185 222,148 L 217,179 Q 120,216 23,179 Z"
+                    fill="url(#cmcRibbonBlue)" stroke="#FFFFFF" stroke-width="1.4"/>
+              <text fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="8.6" letter-spacing="0.45">
+                <textPath href="#cmcRibbonCurve" startOffset="50%" text-anchor="middle">EXCELENCIA HUMANA, ACADÉMICA Y FÍSICA</textPath>
+              </text>
+            </g>
+
+            <g fill="#0A4D9C">
+              <polygon points="62,230 64.4,235.5 70.4,236 65.8,239.9 67.2,245.7 62,242.6 56.8,245.7 58.2,239.9 53.6,236 59.6,235.5"/>
+              <polygon points="91,230 93.4,235.5 99.4,236 94.8,239.9 96.2,245.7 91,242.6 85.8,245.7 87.2,239.9 82.6,236 88.6,235.5"/>
+              <polygon points="120,230 122.4,235.5 128.4,236 123.8,239.9 125.2,245.7 120,242.6 114.8,245.7 116.2,239.9 111.6,236 117.6,235.5"/>
+              <polygon points="149,230 151.4,235.5 157.4,236 152.8,239.9 154.2,245.7 149,242.6 143.8,245.7 145.2,239.9 140.6,236 146.6,235.5"/>
+              <polygon points="178,230 180.4,235.5 186.4,236 181.8,239.9 183.2,245.7 178,242.6 172.8,245.7 174.2,239.9 169.6,236 175.6,235.5"/>
+            </g>
+
+            <text x="120" y="271" text-anchor="middle" fill="#0A4D9C"
+                  font-family="'Arial Black', Impact, sans-serif" font-weight="900" font-size="27" letter-spacing="2.8">
+              CORTIJO
+            </text>
+          </svg>
+        </div>
+        <div class="text-center lg:text-left">
+          <h1 class="text-lg sm:text-xl font-extrabold tracking-tight leading-tight uppercase text-white">
+            COLEGIO MONTANO CORTIJO
+          </h1>
+          <p class="text-xs sm:text-sm font-semibold italic text-[#FACC15]">
+            Pizarra Digital • Planificaciones Diarias — Expresión Artística (Danza)
+          </p>
+        </div>
+      </div>
+
+      <!-- Centro: Caja de Metadatos del Curso -->
+      <div class="bg-[#0F2766]/85 border border-white/15 rounded-lg px-4 py-2 flex flex-wrap items-center justify-center gap-x-3.5 gap-y-1 text-xs sm:text-sm shadow-inner w-full lg:w-auto">
+        <div>
+          <span class="text-[#FACC15] font-bold italic">Curso:</span>
+          <span class="text-white font-medium ml-1">Expresión Artística — Danza</span>
+        </div>
+        <span class="hidden sm:inline text-white/30">|</span>
+        <div>
+          <span class="text-[#FACC15] font-bold italic">Grado:</span>
+          <span class="text-white font-medium ml-1">Segundo Básico</span>
+        </div>
+        <span class="hidden sm:inline text-white/30">|</span>
+        <div>
+          <span class="text-[#FACC15] font-bold italic">Docente:</span>
+          <span class="text-white font-medium ml-1">Miss Rebeca Sian</span>
+        </div>
+        <span class="hidden sm:inline text-white/30">|</span>
+        <div>
+          <span class="text-[#FACC15] font-bold italic">Periodo:</span>
+          <span class="text-white font-bold ml-1">70 minutos</span>
+        </div>
+      </div>
+
+      <!-- Derecha: Botón Pantalla Completa -->
+      <div class="no-print flex-shrink-0">
+        <button id="fullscreenBtn" onclick="toggleFullScreen()" class="bg-[#FACC15] hover:bg-[#EAB308] text-[#15368A] font-bold italic text-xs sm:text-sm px-4 py-2.5 rounded-lg shadow transition flex items-center gap-2 cursor-pointer">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+            <line x1="8" y1="21" x2="16" y2="21"></line>
+            <line x1="12" y1="17" x2="12" y2="21"></line>
+          </svg>
+          <span id="fullscreenText">Pantalla Completa</span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- BARRA DE PESTAÑAS PRINCIPALES Y TEMPORIZADOR DE PIZARRA -->
+  <div class="bg-[#E2E8F0]/80 border-b border-slate-300 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-3 pb-2 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+      
+      <!-- Pestañas Principales -->
+      <!-- Pestañas Principales -->
+      <nav class="flex flex-wrap gap-2" aria-label="Navegación de Planificaciones">
+        <button id="tab-danza" onclick="switchTab('danza')" class="tab-btn tab-active px-3.5 sm:px-4 py-2.5 text-xs sm:text-sm cursor-pointer">
+          DANZA (CLASES 1–8)
+        </button>
+        <button id="tab-evaluacion-danza" onclick="switchTab('evaluacion-danza')" class="tab-btn tab-inactive px-3.5 sm:px-4 py-2.5 text-xs sm:text-sm cursor-pointer">
+          EVALUACIÓN DANZA
+        </button>
+        <button id="tab-recuperacion" onclick="switchTab('recuperacion')" class="tab-btn tab-inactive px-3.5 sm:px-4 py-2.5 text-xs sm:text-sm cursor-pointer">
+          RECUPERACIÓN
+        </button>
+        <button id="tab-imprimir" onclick="switchTab('imprimir')" class="tab-btn tab-inactive px-3.5 sm:px-4 py-2.5 text-xs sm:text-sm cursor-pointer">
+          VISTA COMPLETA / IMPRIMIR
+        </button>
+      </nav>
+      <!-- Temporizador Rápido de Pizarra Digital (70 min o por momento) -->
+      <div class="bg-white border border-slate-300 rounded-xl px-3 py-1.5 flex items-center justify-between sm:justify-start gap-2.5 shadow-2xs">
+        <div class="flex items-center gap-1.5 text-xs font-bold text-[#15368A]">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-[#3B66B3]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+          <span>Reloj de Clase:</span>
+        </div>
+        <span id="timerDisplay" class="font-mono font-extrabold text-sm sm:text-base text-[#15368A] bg-slate-100 px-2.5 py-0.5 rounded border border-slate-200">70:00</span>
+        <div class="flex items-center gap-1">
+          <button onclick="toggleTimer()" id="timerToggleBtn" class="bg-[#15368A] hover:bg-[#0F2766] text-[#FACC15] text-xs font-bold px-2.5 py-1 rounded-lg transition cursor-pointer">
+            Iniciar
+          </button>
+          <button onclick="resetTimer(70)" class="bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold px-2 py-1 rounded-lg transition cursor-pointer" title="Reiniciar a 70 minutos">
+            70m
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- ==================== VISTA 1: PLANES DE DANZA (CLASES 1 A 8) ==================== -->
+    <section id="view-danza" class="space-y-5">
+      <div class="bg-white rounded-xl p-4 shadow-sm border border-slate-200 flex flex-col gap-3 no-print">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="bg-[#15368A] text-[#FACC15] text-xs font-extrabold italic uppercase px-2.5 py-1 rounded-md">
+              ÁREA • DANZA
+            </span>
+            <span class="text-xs sm:text-sm font-bold text-slate-600">
+              Clases 1–5: Ensayos del Baile del Convite (15 de Septiembre) • Clases 6–8: Contenidos culturales y hojas de trabajo:
+            </span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="toggleShowAll('danza')" id="btn-all-danza" class="text-xs font-bold px-3 py-1.5 rounded-lg border border-[#15368A] text-[#15368A] hover:bg-blue-50 transition cursor-pointer">
+              Ver todas (8 clases)
+            </button>
+          </div>
+        </div>
+
+        <!-- Botones numerados Clase 1 a Clase 8 -->
+        <div id="danza-selector-bar" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2"></div>
+      </div>
+
+      <!-- Contenedor de la Tarjeta de Planificación de Danza -->
+      <div id="danza-plan-container" class="space-y-6"></div>
+    </section>
+    <!-- ==================== VISTA 3: EVALUACIÓN DE DANZA (100 PTS) ==================== -->
+    <section id="view-evaluacion-danza" class="space-y-8 hidden">
+      <div class="montano-card p-5 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-200 mb-6">
+          <div>
+            <div class="flex items-center gap-2 mb-1">
+              <span class="bg-[#15368A] text-[#FACC15] text-xs font-extrabold italic uppercase px-2.5 py-0.5 rounded">ÁREA DANZA</span>
+              <span class="text-xs font-bold text-slate-500 uppercase">Segundo Básico • 8 Clases Dosificadas</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-extrabold italic uppercase text-[#15368A] tracking-tight">
+              DISTRIBUCIÓN DE EVALUACIÓN — DANZA (4 PROYECTOS DE 25 PTS)
+            </h2>
+          </div>
+          <span class="inline-flex items-center px-3.5 py-1.5 rounded-lg bg-[#15368A] text-[#FACC15] text-xs font-extrabold italic uppercase shadow-sm self-start sm:self-auto">
+            Total Bimestre: 100 Pts
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-slate-50 border border-slate-200 border-l-4 border-l-[#15368A] rounded-xl p-4 sm:p-5">
+            <div class="flex justify-between items-center mb-2">
+              <span class="text-xs font-extrabold uppercase text-[#3B66B3]">Proyecto 1 • Contenidos Prácticos</span>
+              <span class="bg-[#15368A] text-[#FACC15] text-xs font-extrabold px-2.5 py-0.5 rounded">25 Pts</span>
+            </div>
+            <h3 class="font-extrabold text-[#15368A] text-base mb-1.5">Aplicación Práctica en Clase (Clases 6, 7 y 8)</h3>
+            <ul class="text-xs sm:text-sm text-slate-700 space-y-1 list-disc pl-4">
+              <li><strong>Clase 6 (8 pts):</strong> Estampa grupal de danza ritual, ceremonial o tradicional.</li>
+              <li><strong>Clase 7 (8 pts):</strong> Juego coreográfico «El Semáforo Musical» (respuesta corporal a distintos tipos de ritmo).</li>
+              <li><strong>Clase 8 (9 pts):</strong> Muestra comparativa de estilos (popular, de salón y tradicional) y diseños coreográficos.</li>
+            </ul>
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200 border-l-4 border-l-[#3B66B3] rounded-xl p-4 sm:p-5">
+            <div class="flex justify-between items-center mb-2">
+              <span class="text-xs font-extrabold uppercase text-[#3B66B3]">Proyecto 2 • Evidencias Escritas</span>
+              <span class="bg-[#15368A] text-[#FACC15] text-xs font-extrabold px-2.5 py-0.5 rounded">25 Pts</span>
+            </div>
+            <h3 class="font-extrabold text-[#15368A] text-base mb-1.5">Portafolio Físico Laminado de Danza</h3>
+            <ul class="text-xs sm:text-sm text-slate-700 space-y-1 list-disc pl-4">
+              <li><strong>Clase 1 (2.5 pts):</strong> Ficha del Convite Guatemalteco y Mi Personaje/Disfraz.</li>
+              <li><strong>Clase 3 (2.5 pts):</strong> Croquis de Formaciones y Movimientos Simétricos del Convite.</li>
+              <li><strong>Clase 6 (5 pts):</strong> Hoja de trabajo «La Danza en la Cultura y la Historia».</li>
+              <li><strong>Clase 7 (5 pts):</strong> Hoja de trabajo «Ficha de Audición: Música, Ritmo y Movimiento».</li>
+              <li><strong>Clase 8 (10 pts):</strong> Hoja de trabajo «Álbum de Estilos y Diseños Coreográficos» (5 pts) + orden y limpieza general (5 pts).</li>
+            </ul>
+          </div>
+
+          <div class="bg-amber-50/40 border border-amber-200 border-l-4 border-l-[#FACC15] rounded-xl p-4 sm:p-5">
+            <div class="flex justify-between items-center mb-2">
+              <span class="text-xs font-extrabold uppercase text-[#3B66B3]">Proyecto 3 • Montaje del Convite</span>
+              <span class="bg-[#15368A] text-[#FACC15] text-xs font-extrabold px-2.5 py-0.5 rounded">25 Pts</span>
+            </div>
+            <h3 class="font-extrabold text-[#15368A] text-base mb-1.5">Proceso de Ensayos del Baile del Convite (Clases 1 a 5)</h3>
+            <ul class="text-xs sm:text-sm text-slate-700 space-y-1 list-disc pl-4">
+              <li><strong>Ensayo 1 (5 pts):</strong> Comprensión del Convite, parejas de disfraces y pasos base.</li>
+              <li><strong>Ensayo 2 (5 pts):</strong> Secuencias de movimiento de la Parte A y coordinación en pareja.</li>
+              <li><strong>Ensayo 3 (5 pts):</strong> Formaciones tradicionales (filas, túnel, rueda) y simetría.</li>
+              <li><strong>Ensayo 4 (5 pts):</strong> Sincronización grupal completa con la pista musical oficial.</li>
+              <li><strong>Ensayo 5 (5 pts):</strong> Ensayo general con desfile de entrada, saludo y salida.</li>
+            </ul>
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200 border-l-4 border-l-[#15368A] rounded-xl p-4 sm:p-5">
+            <div class="flex justify-between items-center mb-2">
+              <span class="text-xs font-extrabold uppercase text-[#3B66B3]">Proyecto 4 • Acto Cívico</span>
+              <span class="bg-[#FACC15] text-[#15368A] text-xs font-extrabold px-2.5 py-0.5 rounded">25 Pts</span>
+            </div>
+            <h3 class="font-extrabold text-[#15368A] text-base mb-1.5">Presentación Final: Coreografía Completa del Convite (15 de Septiembre)</h3>
+            <ul class="text-xs sm:text-sm text-slate-700 space-y-1 list-disc pl-4">
+              <li><strong>Dominio coreográfico y ritmo (9 pts):</strong> Ejecuta todas las secuencias y figuras del Convite al compás de la música.</li>
+              <li><strong>Caracterización y disfraz en pareja (8 pts):</strong> Presentación creativa de su personaje/disfraz y coordinación con su pareja.</li>
+              <li><strong>Alegría escénica, desfile y disciplina (8 pts):</strong> Entrada ordenada, energía festiva hacia el público y salida limpia.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ==================== VISTA 3: RECUPERACIÓN (DANZA) ==================== -->
+    <section id="view-recuperacion" class="space-y-6 hidden">
+      <!-- BLOQUE A: RECUPERACIÓN DANZA -->
+      <div id="rec-block-danza" class="montano-card p-5 sm:p-8 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-200">
+          <div>
+            <div class="flex items-center gap-2 mb-1">
+              <span class="bg-[#15368A] text-[#FACC15] text-xs font-extrabold italic uppercase px-2.5 py-0.5 rounded">ÁREA DANZA</span>
+              <span class="text-xs font-bold text-slate-500 uppercase">Segundo Básico • Recuperación en Aula (70 Min)</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-extrabold italic uppercase text-[#15368A] tracking-tight">
+              TAREAS DE RECUPERACIÓN DETALLADAS — DANZA (4 PROYECTOS)
+            </h2>
+          </div>
+          <span class="inline-flex items-center px-3.5 py-1.5 rounded-lg bg-[#FACC15] text-[#15368A] text-xs font-extrabold italic uppercase shadow-sm self-start sm:self-auto">
+            25 Pts C/U • 100% en Aula
+          </span>
+        </div>
+
+        <div class="space-y-4">
+          <div class="bg-slate-50 border border-slate-200 border-l-4 border-l-[#15368A] rounded-xl p-4 sm:p-5">
+            <div class="flex justify-between items-center border-b border-slate-200 pb-2 mb-3">
+              <h3 class="font-extrabold text-[#15368A] text-base">1. Recuperación Proyecto 1 (25 pts): «Circuito Práctico de Ritmo y Estilos Culturales»</h3>
+              <span class="bg-[#15368A] text-[#FACC15] text-xs font-bold px-2.5 py-1 rounded">35 min</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 mb-2"><strong>Actividad diferente:</strong> En lugar de las muestras grupales de las clases 6–8, el estudiante realiza individualmente una demostración guiada frente a la docente.</p>
+            <ol class="list-decimal pl-5 text-xs sm:text-sm text-slate-700 space-y-1">
+              <li><strong>Preparación (20 min):</strong> Escucha 3 fragmentos musicales (marimba tradicional, marcha firme y vals) y diseña 4 pasos sencillos para cada uno dibujando su desplazamiento en círculo y en línea.</li>
+              <li><strong>Ejecución y rúbrica (5 min):</strong> Baila los 3 estilos al ritmo de la música (10 pts coordinación rítmica, 8 pts diferenciación de estilos, 7 pts expresión y postura).</li>
+            </ol>
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200 border-l-4 border-l-[#3B66B3] rounded-xl p-4 sm:p-5">
+            <div class="flex justify-between items-center border-b border-slate-200 pb-2 mb-3">
+              <h3 class="font-extrabold text-[#15368A] text-base">2. Recuperación Proyecto 2 (25 pts): «Infografía Ilustrada: El Convite y las Danzas Culturales»</h3>
+              <span class="bg-[#15368A] text-[#FACC15] text-xs font-bold px-2.5 py-1 rounded">45 min</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 mb-2"><strong>Actividad diferente:</strong> En lugar de las hojas semanales acumuladas, elabora en aula un cartel tamaño doble oficio dividido en 3 bloques.</p>
+            <ol class="list-decimal pl-5 text-xs sm:text-sm text-slate-700 space-y-1">
+              <li><strong>Contenido (35 min):</strong> Bloque 1: Historia, elementos y personajes del Convite guatemalteco; Bloque 2: Cuadro comparativo de danzas rituales, ceremoniales y tradicionales; Bloque 3: Esquema de diseños coreográficos (círculo, filas, parejas).</li>
+              <li><strong>Rúbrica (25 pts):</strong> Precisión de contenidos (10 pts), claridad visual y esquemas (8 pts), orden y ortografía (7 pts).</li>
+            </ol>
+          </div>
+
+          <div class="bg-amber-50/40 border border-amber-200 border-l-4 border-l-[#FACC15] rounded-xl p-4 sm:p-5">
+            <div class="flex justify-between items-center border-b border-slate-200 pb-2 mb-3">
+              <h3 class="font-extrabold text-[#15368A] text-base">3. Recuperación Proyecto 3 (25 pts): «Clínica Técnica de Pasos y Formaciones del Convite»</h3>
+              <span class="bg-[#15368A] text-[#FACC15] text-xs font-bold px-2.5 py-1 rounded">35 min</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 mb-2"><strong>Actividad diferente:</strong> Evalúa el dominio técnico de los pasos del Convite en una sesión intensiva individual.</p>
+            <ol class="list-decimal pl-5 text-xs sm:text-sm text-slate-700 space-y-1">
+              <li><strong>Montaje (25 min):</strong> Con la pista oficial del Convite, estructura entrada de desfile, 16 pasos cruzados simétricos (derecha/izquierda), giro festivo y saludo al público.</li>
+              <li><strong>Rúbrica (25 pts):</strong> Simetría corporal (9 pts), precisión rítmica y entradas/salidas (8 pts), alegría escénica (8 pts).</li>
+            </ol>
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200 border-l-4 border-l-[#15368A] rounded-xl p-4 sm:p-5">
+            <div class="flex justify-between items-center border-b border-slate-200 pb-2 mb-3">
+              <h3 class="font-extrabold text-[#15368A] text-base">4. Recuperación Proyecto 4 (25 pts): «Estampa Individual de Personaje del Convite en Aula»</h3>
+              <span class="bg-[#FACC15] text-[#15368A] text-xs font-bold px-2.5 py-1 rounded">50 min</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 mb-2"><strong>Actividad diferente:</strong> Sustituye la presentación cívica masiva del 15 de septiembre mediante una estampa solista caracterizada en clase.</p>
+            <ol class="list-decimal pl-5 text-xs sm:text-sm text-slate-700 space-y-1">
+              <li><strong>Preparación y muestra (40 min):</strong> Utiliza un accesorio de personaje (sombrero, pañuelo o máscara), explica brevemente qué es un Convite y ejecuta 1 minuto 15 segundos de baile festivo con entrada, 3 secuencias y saludo final.</li>
+              <li><strong>Rúbrica (25 pts):</strong> Coordinación rítmica y pasos (9 pts), caracterización y expresión (8 pts), presencia escénica (8 pts).</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ==================== VISTA 4: VISTA IMPRIMIBLE COMPLETA ==================== -->
+    <section id="view-imprimir" class="space-y-6 hidden">
+      <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4 no-print">
+        <div>
+          <h2 class="text-lg sm:text-xl font-extrabold italic uppercase text-[#15368A]">
+            EXPEDIENTE COMPLETO DE PLANIFICACIÓN — DANZA (SEGUNDO BÁSICO)
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600">
+            Incluye las 8 clases de Danza, cuadro de evaluación (100 pts) y tareas de recuperación listos para imprimir o guardar PDF.
+          </p>
+        </div>
+        <button onclick="window.print()" class="bg-[#15368A] hover:bg-[#0F2766] text-white font-bold italic text-xs sm:text-sm px-5 py-2.5 rounded-lg shadow transition flex items-center gap-2 self-start sm:self-auto cursor-pointer">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-[#FACC15]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          Imprimir / Guardar PDF
+        </button>
+      </div>
+
+      <div id="print-all-container" class="space-y-6"></div>
+    </section>
+  </main>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="bg-white border-t border-slate-200 py-4 mt-8 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
+      <p class="font-semibold text-[#15368A]">Colegio Montano Cortijo — Área de Expresión Artística (Danza)</p>
+      <p>Segundo Básico • Períodos de 70 Minutos • Ciclo Escolar 2027</p>
+    </div>
+  </footer>
+
+  <!-- LÓGICA DE DATOS E INTERACTIVIDAD -->
+  <script>
+    // Competencias e Indicadores de Logro Oficiales (CNB Segundo Básico)
+    const COMP_DANZA_1 = "Interpreta danzas comunes de su contexto y otros contextos.";
+    const COMP_DANZA_2 = "Valora las imágenes del cuerpo en los trabajos de danza que realiza individual y grupalmente.";
+    const COMP_DANZA_3 = "Relaciona aspectos danzarios de diferentes culturas y épocas mientras lo experimenta con su cuerpo.";
+
+    const IND_DANZA_1 = "1.1. Baila piezas de danza de creación personal y grupal.";
+    const IND_DANZA_2 = "1.2. Ejecuta movimientos en grupo promoviendo el trabajo en equipo.";
+    const IND_DANZA_3 = "1.3. Representa trabajos dancísticos creativos en grupo.";
+    const IND_DANZA_5 = "2.1. Aprecia las danzas realizadas por sus compañeros. 2.2. Compara diferentes danzas de los pueblos bailadas individual o grupalmente.";
+    const IND_DANZA_6 = "2.3. Identifica el ritmo, música y danza en las presentaciones de sus compañeros en el aula.";
+    const IND_DANZA_7 = "3.1. Analiza sus bailes y los de otros, con respeto a sus ideas e intereses. 3.3. Emite criterios de los diseños coreográficos pertenecientes a diferentes estilos de géneros dancísticos de su entorno y de otras culturas.";
+    const planesDanza = [
+      {
+        area: "Danza",
+        clase: 1,
+        fase: "Ensayo",
+        tema: "Ensayo 1: Historia y elementos del Convite guatemalteco, parejas de disfraces y pasos base (15 de Septiembre)",
+        competencia: COMP_DANZA_1,
+        indicador: IND_DANZA_1,
+        contenido: "Ensayo 1: Introducción motivante sobre el Baile del Convite guatemalteco (historia, personajes, música y elementos), organización de parejas y grupos de disfraces para la coreografía completa del 15 de septiembre, y primeros pasos base.",
+        habilidadesBlandas: [
+          "Identidad cívica y aprecio por las tradiciones populares de Guatemala",
+          "Trabajo colaborativo en parejas y espíritu de elenco unificado",
+          "Alegría expresiva y desinhibición corporal"
+        ],
+        habitoCovey: {
+          titulo: "Hábito 2: Comenzar con un Fin en Mente",
+          explicacion: "Todo Segundo Básico visualiza desde el primer ensayo la presentación cívica del 15 de septiembre, comprendiendo el significado del Convite y organizando sus parejas y disfraces."
+        },
+        materiales: [
+          "Bocina con la pista musical oficial del Baile del Convite guatemalteco",
+          "Imágenes de personajes tradicionales del Convite (parejas de gala, personajes típicos, máscaras y fantasía)",
+          "Hoja de trabajo «Ficha del Convite Guatemalteco y Mi Personaje/Disfraz» (para portafolio)"
+        ],
+        momentos: [
+          {
+            nombre: "1. Introducción motivante y explicación del tema",
+            tiempo: 18,
+            actividades: [
+              "<strong>¿Qué es un Convite Guatemalteco? Historia y Elementos:</strong> La docente presenta la meta cívica del <strong>15 de septiembre</strong>: todo Segundo Básico bailará la coreografía completa del <strong>Baile del Convite</strong>. Explica su origen en los municipios de Guatemala (Quiché, Totonicapán, Huehuetenango, Sacatepéquez) para anunciar fiestas patronales y patrias mediante un desfile danzado, y sus elementos clave (<em>música alegre de marimba o banda, máscaras expresivas, disfraces coloridos en parejas, pasos saltados y saludos festivos</em>). Reproduce la pista oficial mientras todo el salón marcha y saluda con alegría."
+            ]
+          },
+          {
+            nombre: "2. Trabajo individual",
+            tiempo: 15,
+            actividades: [
+              "<strong>Ficha del Convite y Elección de Disfraz (Portafolio):</strong> Cada estudiante llena su «Ficha del Convite Guatemalteco» resumiendo qué es un convite, 4 elementos característicos y proponiendo qué personaje o disfraz representará el 15 de septiembre."
+            ]
+          },
+          {
+            nombre: "3. Trabajo grupal",
+            tiempo: 22,
+            actividades: [
+              "<strong>Organización de Parejas/Grupos de Disfraces y Pasos Base (Ensayo 1):</strong> Se forman las parejas y bloques temáticos de disfraces en dos filas paralelas de desfile. Junto con la docente practican los 3 pasos base del Convite: 1) <em>Paso de desfile con rebote festivo</em>, 2) <em>Paso cruzado lateral en pareja con saludo</em> y 3) <em>Giro alegre en su lugar</em>, montando la entrada y los primeros 16 pasos con música."
+            ]
+          },
+          {
+            nombre: "4. Plenaria y actividad sugerida",
+            tiempo: 15,
+            actividades: [
+              "<strong>Desfile Inaugural de Parejas del Convite:</strong> Todo el salón realiza la entrada de desfile en dos filas y ejecuta los primeros pasos con música mientras la docente califica Ensayo 1 y revisa la ficha del portafolio.",
+              "<strong>Actividad Sugerida — «El Saludo Oficial del Convitero»:</strong> En parejas frente a frente, practicar 4 formas alegres de saludar al público del 15 de septiembre (saludo con sombrero imaginario, reverencia galante, choque de palmas en alto y giro con brazo arriba)."
+            ]
+          }
+        ],
+        evaluacion: [
+          { proyecto: "Proyecto 3 — Proceso de Ensayos (Ensayo 1: 5 pts)", detalle: "Organización de parejas/disfraces del Convite, comprensión de sus elementos y ejecución de pasos base." },
+          { proyecto: "Proyecto 2 — Portafolio Físico (2.5 pts)", detalle: "Hoja «Ficha del Convite Guatemalteco y Mi Personaje/Disfraz» archivada en el portafolio." }
+        ]
+      },
+      {
+        area: "Danza",
+        clase: 2,
+        fase: "Ensayo",
+        tema: "Ensayo 2: Secuencias de movimiento del Convite, pasos en pareja y coordinación grupal",
+        competencia: COMP_DANZA_1,
+        indicador: IND_DANZA_2,
+        contenido: "Ensayo 2: Creación y aprendizaje de las secuencias de movimiento del Baile del Convite, práctica de pasos básicos en pareja y coordinación grupal.",
+        habilidadesBlandas: [
+          "Coordinación y respeto en el trabajo en pareja",
+          "Perseverancia y memoria coreográfica",
+          "Energía positiva y compañerismo"
+        ],
+        habitoCovey: {
+          titulo: "Hábito 3: Poner Primero lo Primero",
+          explicacion: "Dominar primero los pasos base y enlaces sencillos entre parejas antes de armar los cruces y ruedas grandes de todo el grado."
+        },
+        materiales: [
+          "Bocina con la pista musical oficial del Baile del Convite",
+          "Espacio despejado del salón completo"
+        ],
+        momentos: [
+          {
+            nombre: "1. Introducción motivante y explicación del tema",
+            tiempo: 12,
+            actividades: [
+              "<strong>Calentamiento Festivo «Despertando al Convite»:</strong> Movilidad articular de pies, rodillas, cintura y hombros seguida de un repaso del paso de desfile del Convite con música, cuidando la postura erguida y la sonrisa festiva."
+            ]
+          },
+          {
+            nombre: "2. Trabajo individual",
+            tiempo: 15,
+            actividades: [
+              "<strong>Propuesta de Paso Característico en Pareja:</strong> Cada pareja practica un movimiento corto acorde a su disfraz (zapateado suave, gancho de brazos girando o paso de vaivén); 3 parejas lo muestran y se integran los mejores pasos a la coreografía general."
+            ]
+          },
+          {
+            nombre: "3. Trabajo grupal",
+            tiempo: 28,
+            actividades: [
+              "<strong>Montaje de la Parte A de la Coreografía del Convite (Ensayo 2):</strong> Todo el salón aprende las secuencias de la primera mitad (desfile de entrada, saludo al público, pasos cruzados en fila y giro en pareja con enganche de brazo), ensayando primero contando pasos y luego con la pista oficial."
+            ]
+          },
+          {
+            nombre: "4. Plenaria y actividad sugerida",
+            tiempo: 15,
+            actividades: [
+              "<strong>Pasada Evaluada de la Parte A:</strong> Todo el grado ejecuta la primera mitad completa con música mientras la docente califica Ensayo 2.",
+              "<strong>Actividad Sugerida — «Ensayo en Cámara Lenta al Unísono»:</strong> Bailar la secuencia en pareja a la mitad de velocidad sin música para igualar altura de brazos y dirección de giros."
+            ]
+          }
+        ],
+        evaluacion: [
+          { proyecto: "Proyecto 3 — Proceso de Ensayos (Ensayo 2: 5 pts)", detalle: "Aprendizaje de secuencias del Convite, coordinación en pareja y trabajo en equipo." }
+        ]
+      },
+      {
+        area: "Danza",
+        clase: 3,
+        fase: "Ensayo",
+        tema: "Ensayo 3: Diseños coreográficos del Convite, formaciones grupales y movimientos simétricos",
+        competencia: COMP_DANZA_1,
+        indicador: IND_DANZA_3,
+        contenido: "Ensayo 3: Organización de diseños coreográficos tradicionales del Convite, formaciones grupales y movimientos simétricos.",
+        habilidadesBlandas: [
+          "Orientación espacial y alineación en conjunto",
+          "Respeto por las trayectorias de los compañeros",
+          "Coordinación simétrica bilateral"
+        ],
+        habitoCovey: {
+          titulo: "Hábito 6: Sinergizar",
+          explicacion: "Formar figuras tradicionales del Convite (dos filas paralelas, el túnel de parejas y la gran rueda festiva) donde el movimiento simétrico de todo el salón luce unificado."
+        },
+        materiales: [
+          "Hoja «Croquis de Formaciones y Movimientos Simétricos del Convite» (para portafolio)",
+          "Cinta adhesiva de colores para marcas de referencia en el piso",
+          "Bocina con la pista musical oficial del Convite"
+        ],
+        momentos: [
+          {
+            nombre: "1. Introducción motivante y explicación del tema",
+            tiempo: 12,
+            actividades: [
+              "<strong>Dinámica «Las Figuras Tradicionales del Convite»:</strong> La docente explica las figuras geométricas alegres que forman los convites en las plazas: <em>dos filas paralelas, el túnel de brazos en alto, el cruce en X y la gran rueda festiva</em>. Todo el salón practica abrir y cerrar en simetría hacia derecha e izquierda."
+            ]
+          },
+          {
+            nombre: "2. Trabajo individual",
+            tiempo: 15,
+            actividades: [
+              "<strong>Croquis de Formaciones del Convite (Portafolio):</strong> En su hoja impresa, cada estudiante dibuja las 4 formaciones del baile del 15 de septiembre, marca su ubicación y la de su pareja, y traza sus flechas de desplazamiento."
+            ]
+          },
+          {
+            nombre: "3. Trabajo grupal",
+            tiempo: 28,
+            actividades: [
+              "<strong>Montaje de Formaciones Grupales y Parte B del Convite (Ensayo 3):</strong> Todo el salón ensaya las transiciones bailadas hacia el túnel de parejas (pasando por debajo del arco de brazos), la gran rueda festiva con pasos simétricos hacia adentro y afuera, y el regreso a las líneas finales."
+            ]
+          },
+          {
+            nombre: "4. Plenaria y actividad sugerida",
+            tiempo: 15,
+            actividades: [
+              "<strong>Pasada Evaluada de Formaciones y Simetría:</strong> Todo el grado ejecuta la coreografía completa verificando limpieza de figuras y simetría (calificación Ensayo 3 y revisión de croquis).",
+              "<strong>Actividad Sugerida — «El Lente de la Cámara por Turnos»:</strong> Tres parejas observan al frente por turnos mientras el resto baila para verificar alineación y visibilidad de todos los disfraces."
+            ]
+          }
+        ],
+        evaluacion: [
+          { proyecto: "Proyecto 3 — Proceso de Ensayos (Ensayo 3: 5 pts)", detalle: "Ubicación en las formaciones del Convite, túnel de parejas, rueda y movimientos simétricos." },
+          { proyecto: "Proyecto 2 — Portafolio Físico (2.5 pts)", detalle: "Hoja «Croquis de Formaciones y Movimientos Simétricos del Convite» archivada en el portafolio." }
+        ]
+      },
+      {
+        area: "Danza",
+        clase: 4,
+        fase: "Ensayo",
+        tema: "Ensayo 4: Práctica de la coreografía del Convite con música, ritmo y sincronización grupal",
+        competencia: COMP_DANZA_1,
+        indicador: IND_DANZA_2,
+        contenido: "Ensayo 4: Práctica de la coreografía del Convite con música, coordinación rítmica, conexión grupal y sincronización de movimientos.",
+        habilidadesBlandas: [
+          "Sincronización rítmica y resistencia festiva",
+          "Conexión alegre con la pareja y el público",
+          "Autocorrección y responsabilidad grupal"
+        ],
+        habitoCovey: {
+          titulo: "Hábito 1: Ser Proactivo",
+          explicacion: "Cada estudiante asume la responsabilidad de memorizar la secuencia completa y sostener la energía alegre del Convite de principio a fin."
+        },
+        materiales: [
+          "Bocina con la pista musical oficial del Baile del Convite",
+          "Accesorios de ensayo disponibles (sombreros, pañuelos o antifaces)"
+        ],
+        momentos: [
+          {
+            nombre: "1. Introducción motivante y explicación del tema",
+            tiempo: 12,
+            actividades: [
+              "<strong>Calentamiento «El Cambio de Pareja Festivo»:</strong> Con la música del Convite, todo el salón baila el paso básico en círculo y, a la palmada, gira saludando alegremente a su pareja y al público imaginario."
+            ]
+          },
+          {
+            nombre: "2. Trabajo individual",
+            tiempo: 13,
+            actividades: [
+              "<strong>Repaso Focalizado de Transiciones:</strong> Cada pareja repasa 5 veces el cambio de formación que más dificultad le presenta (entrada y salida del túnel y rueda) sin detener el paso."
+            ]
+          },
+          {
+            nombre: "3. Trabajo grupal",
+            tiempo: 30,
+            actividades: [
+              "<strong>Ensayo Musical Completo del Convite (Ensayo 4):</strong> Dos pasadas completas con la pista oficial trabajando sincronización simultánea de brazos y pies, conexión alegre entre parejas, limpieza en cruces y energía sostenida hasta el cierre."
+            ]
+          },
+          {
+            nombre: "4. Plenaria y actividad sugerida",
+            tiempo: 15,
+            actividades: [
+              "<strong>Evaluación de Sincronización Rítmica:</strong> La docente califica individualmente la coordinación rítmica y sincronización con la música (Ensayo 4) y da retroalimentación puntual.",
+              "<strong>Actividad Sugerida — «El Aplauso de Ánimo Convitero»:</strong> Practicar una palmada rítmica unificada en los pasajes instrumentales más alegres de la canción para contagiar entusiasmo al público del 15 de septiembre."
+            ]
+          }
+        ],
+        evaluacion: [
+          { proyecto: "Proyecto 3 — Proceso de Ensayos (Ensayo 4: 5 pts)", detalle: "Coordinación rítmica, conexión grupal y sincronización completa con la música del Convite." }
+        ]
+      },
+      {
+        area: "Danza",
+        clase: 5,
+        fase: "Ensayo",
+        tema: "Ensayo 5: Ensayo general del Convite, entradas, salidas y preparación para el 15 de Septiembre",
+        competencia: COMP_DANZA_1,
+        indicador: IND_DANZA_3,
+        contenido: "Ensayo 5: Ensayo general del Baile del Convite, corrección de secuencias, coordinación de entradas y salidas y preparación final de la presentación del 15 de septiembre.",
+        habilidadesBlandas: [
+          "Seguridad escénica y orgullo cívico",
+          "Disciplina protocolaria en desfile de entrada, saludo y salida",
+          "Compañerismo y apoyo mutuo"
+        ],
+        habitoCovey: {
+          titulo: "Hábito 7: Afilar la Sierra",
+          explicacion: "Afinar los últimos detalles de alineación, vestuario/disfraz, entradas de desfile y despedida mediante un ensayo general disciplinado."
+        },
+        materiales: [
+          "Bocina con la pista musical oficial del Baile del Convite",
+          "Accesorios o elementos de disfraz para prueba general",
+          "Rúbrica final de ensayos docente"
+        ],
+        momentos: [
+          {
+            nombre: "1. Introducción motivante y explicación del tema",
+            tiempo: 12,
+            actividades: [
+              "<strong>Calentamiento Escénico y Enfoque Cívico:</strong> Movilidad articular completa y motivación sobre representar a Segundo Básico en el acto del <strong>15 de septiembre</strong> con alegría, orden y respeto."
+            ]
+          },
+          {
+            nombre: "2. Trabajo individual",
+            tiempo: 13,
+            actividades: [
+              "<strong>Verificación de Pareja, Disfraz y Ruta de Desfile:</strong> Cada estudiante comprueba la comodidad de sus accesorios/disfraz, su orden exacto en la fila de ingreso y su ruta de salida tras el saludo final."
+            ]
+          },
+          {
+            nombre: "3. Trabajo grupal",
+            tiempo: 30,
+            actividades: [
+              "<strong>Ensayo General Completo del Baile del Convite (Ensayo 5):</strong> Corrida general sin interrupciones: desfile ordenado de entrada en parejas al ritmo de la música, desarrollo de todas las figuras del Convite, pose final festiva, saludo sincronizado al público y desfile de salida."
+            ]
+          },
+          {
+            nombre: "4. Plenaria y actividad sugerida",
+            tiempo: 15,
+            actividades: [
+              "<strong>Cierre de Ensayos y Recomendaciones Finales:</strong> Cierre de calificación del Proyecto 3 (25 pts de ensayos), indicaciones finales para el <strong>15 de septiembre</strong> (evaluado fuera de las 8 clases) y transición a los contenidos culturales.",
+              "<strong>Actividad Sugerida — «Regla Profesional de Continuidad en el Convite»:</strong> Practicar en 2 minutos cómo mantener la sonrisa, el saludo y el paso básico si un accesorio se mueve o alguien pierde el paso, retomando junto a su pareja sin detenerse."
+            ]
+          }
+        ],
+        evaluacion: [
+          { proyecto: "Proyecto 3 — Proceso de Ensayos (Ensayo 5: 5 pts)", detalle: "Ensayo general del Convite completo con corrección de secuencias, entradas y salidas (completa 25 pts)." },
+          { proyecto: "Proyecto 4 — Presentación Final (25 pts — 15 de Septiembre)", detalle: "Presentación cívica del Baile del Convite completo frente al público (evaluada en fecha posterior)." }
+        ]
+      },
+      {
+        area: "Danza",
+        clase: 6,
+        fase: "Desarrollo",
+        tema: "La danza en la cultura como actividad humana: danzas rituales, ceremoniales y tradicionales",
+        competencia: COMP_DANZA_2,
+        indicador: IND_DANZA_5,
+        contenido: "La danza en la cultura como actividad humana: en diferentes momentos históricos y contextos. Danzas rituales, ceremoniales y tradicionales.",
+        habilidadesBlandas: [
+          "Respeto y valoración del patrimonio cultural",
+          "Apreciación respetuosa del trabajo de los compañeros",
+          "Comprensión histórica y trabajo en equipo"
+        ],
+        habitoCovey: {
+          titulo: "Hábito 5: Buscar Primero Entender, Luego Ser Entendido",
+          explicacion: "Comprender primero por qué los pueblos crearon danzas para agradecer la cosecha, celebrar momentos comunitarios o mantener viva su identidad antes de representarlas."
+        },
+        materiales: [
+          "Hoja de trabajo ilustrada «La Danza en la Cultura y la Historia» (cuadro comparativo y análisis para portafolio)",
+          "Bocina con fragmentos musicales de marimba tradicional, son ceremonial y música folklórica",
+          "Tarjetas con 3 casos culturales (Danza Ritual, Danza Ceremonial y Danza Tradicional)"
+        ],
+        momentos: [
+          {
+            nombre: "1. Introducción motivante y explicación del tema",
+            tiempo: 15,
+            actividades: [
+              "<strong>Conversatorio Visual «¿Para qué ha Bailado la Humanidad?»:</strong> La docente explica con ejemplos cercanos cómo la danza acompaña al ser humano desde la antigüedad: 1) <em>Danza Ritual</em> (con respeto espiritual para pedir lluvia, agradecer la cosecha o honrar la naturaleza), 2) <em>Danza Ceremonial</em> (en celebraciones especiales como bodas, bienvenidas o actos cívicos) y 3) <em>Danza Tradicional</em> (se transmite de generación en generación y representa la identidad de un pueblo, como el Son, el Convite o la Danza del Venado)."
+            ]
+          },
+          {
+            nombre: "2. Trabajo individual",
+            tiempo: 22,
+            actividades: [
+              "<strong>Hoja de Trabajo «La Danza en la Cultura y la Historia» (Portafolio):</strong> Cada estudiante resuelve su hoja impresa con: a) Un cuadro comparativo de características, ocasión y vestuario de las danzas rituales, ceremoniales y tradicionales; b) Relacionar columnas con ejemplos de Guatemala; y c) Una reflexión breve sobre qué danza tradicional se baila en su comunidad o familia."
+            ]
+          },
+          {
+            nombre: "3. Trabajo grupal",
+            tiempo: 18,
+            actividades: [
+              "<strong>Cuadro Vivo y Estampa Cultural (Grupos de 4 a 5):</strong> Cada equipo recibe una tarjeta (<em>Ritual de agradecimiento por el maíz, Ceremonia de bienvenida a visitantes o Fiesta tradicional de pueblo</em>), arma una fotografía congelada que muestre la historia y luego le da vida con una secuencia sencilla de 4 movimientos repetidos con respeto."
+            ]
+          },
+          {
+            nombre: "4. Plenaria y actividad sugerida",
+            tiempo: 15,
+            actividades: [
+              "<strong>Muestra Cultural y Revisión de Hoja de Trabajo (Proyecto 1 y 2):</strong> Cada equipo presenta su cuadro vivo en movimiento; los compañeros identifican si es ritual, ceremonial o tradicional y destacan un aspecto positivo.",
+              "<strong>Actividad Sugerida — «El Museo Viviente de la Danza»:</strong> La mitad del salón posa como estatuas expresivas representando una danza tradicional o ceremonial mientras la otra mitad recorre el museo observando las posturas y luego cambian de rol."
+            ]
+          }
+        ],
+        evaluacion: [
+          { proyecto: "Proyecto 1 — Aplicación Práctica (8 pts)", detalle: "Representación grupal de estampa ritual, ceremonial o tradicional y valoración respetuosa." },
+          { proyecto: "Proyecto 2 — Portafolio Físico (5 pts)", detalle: "Hoja de trabajo «La Danza en la Cultura y la Historia» resuelta y archivada en el portafolio." }
+        ]
+      },
+      {
+        area: "Danza",
+        clase: 7,
+        fase: "Desarrollo",
+        tema: "Coordinación de ritmo y música: tipos de ritmo y su relación con la danza",
+        competencia: COMP_DANZA_2,
+        indicador: IND_DANZA_6,
+        contenido: "Coordinación de ritmo y música: movimientos individuales y grupales. Tipos de ritmo y música, y su relación con la danza.",
+        habilidadesBlandas: [
+          "Escucha atenta y respuesta corporal inmediata",
+          "Coordinación grupal y disfrute del movimiento",
+          "Observación constructiva hacia los compañeros"
+        ],
+        habitoCovey: {
+          titulo: "Hábito 3: Poner Primero lo Primero",
+          explicacion: "Escuchar primero el carácter y la velocidad de la música antes de moverse para que el cuerpo responda naturalmente a lo que la música transmite."
+        },
+        materiales: [
+          "Hoja de trabajo «Ficha de Audición: Música, Ritmo y Movimiento» (para portafolio)",
+          "Bocina con 4 pistas musicales muy fáciles de distinguir: 1) Música suave/lenta, 2) Música de marcha firme, 3) Música de vals suave y 4) Música alegre de marimba/fiesta"
+        ],
+        momentos: [
+          {
+            nombre: "1. Introducción motivante y explicación del tema",
+            tiempo: 15,
+            actividades: [
+              "<strong>Explicación Sencilla «¿Cómo Conversan la Música y el Cuerpo?»:</strong> Sin teoría musical complicada, la docente explica que toda música tiene un <em>ritmo</em> (el latido o pulso que nos hace mover el pie) y un <em>carácter</em> (suave y fluido, marcha marcada, balanceo de vals o ritmo rápido y festivo). Todo el salón camina por el aula adaptando su paso y brazos según la pista que suena."
+            ]
+          },
+          {
+            nombre: "2. Trabajo individual",
+            tiempo: 22,
+            actividades: [
+              "<strong>Hoja de Trabajo «Ficha de Audición: Música, Ritmo y Movimiento» (Portafolio):</strong> La docente reproduce 4 canciones cortas (1 minuto cada una). Mientras escuchan, los estudiantes llenan una tabla sencilla marcando con X: ¿La música es lenta, moderada o rápida?, ¿Qué sensación transmite (calma, fuerza, elegancia o alegría)?, y dibujan o escriben qué movimiento corporal combina mejor con cada pista."
+            ]
+          },
+          {
+            nombre: "3. Trabajo grupal",
+            tiempo: 18,
+            actividades: [
+              "<strong>Juego Coreográfico «El Semáforo Musical en Equipos» (Grupos de 4):</strong> Cada equipo prepara una secuencia sencilla con 3 cambios de música: con música lenta hacen movimientos amplios y suaves de brazos; con música de marcha hacen pasos firmes en fila; y con música alegre hacen pasos saltados y giros en grupo."
+            ]
+          },
+          {
+            nombre: "4. Plenaria y actividad sugerida",
+            tiempo: 15,
+            actividades: [
+              "<strong>Muestra del Semáforo Musical (Proyecto 1):</strong> Cada equipo presenta su secuencia mientras cambia la música; los compañeros identifican el tipo de ritmo y su relación con los movimientos realizados.",
+              "<strong>Actividad Sugerida — «Sigue al Líder del Ritmo»:</strong> En grupos de 5 en fila, suena una canción y el estudiante de adelante inventa un movimiento fácil acorde al ritmo (palmas, pasos laterales, giros o saltos suaves) mientras los demás lo imitan; cada 15 segundos el primero pasa atrás y lidera el siguiente."
+            ]
+          }
+        ],
+        evaluacion: [
+          { proyecto: "Proyecto 1 — Aplicación Práctica (8 pts)", detalle: "Coordinación de movimientos individuales y grupales según diferentes tipos de ritmo y música." },
+          { proyecto: "Proyecto 2 — Portafolio Físico (5 pts)", detalle: "Hoja de trabajo «Ficha de Audición: Música, Ritmo y Movimiento» completa y archivada en el portafolio." }
+        ]
+      },
+      {
+        area: "Danza",
+        clase: 8,
+        fase: "Desarrollo",
+        tema: "Estilos de danza y diseños coreográficos (Guatemala, Latinoamérica y el mundo)",
+        competencia: COMP_DANZA_3,
+        indicador: IND_DANZA_7,
+        contenido: "Estilos de danza y diseños coreográficos: estilos de danza, danzas populares y de salón. Diseños coreográficos de las danzas de los pueblos guatemaltecos, latinoamericanos y del mundo.",
+        habilidadesBlandas: [
+          "Criterio estético respetuoso y pensamiento comparativo",
+          "Valoración de la diversidad cultural mundial y nacional",
+          "Orden y responsabilidad en cierre de portafolio"
+        ],
+        habitoCovey: {
+          titulo: "Hábito 4: Pensar Ganar-Ganar",
+          explicacion: "Valorar tanto la belleza de las danzas guatemaltecas como las danzas populares, de salón y del mundo, reconociendo que cada estilo aporta riqueza cultural."
+        },
+        materiales: [
+          "Hoja de trabajo «Álbum de Estilos de Danza y Diseños Coreográficos» (para portafolio)",
+          "Bocina con muestras musicales de: Son/Marimba de Guatemala, Cumbia/Salsa de Latinoamérica y Vals/Danza Folklórica del mundo"
+        ],
+        momentos: [
+          {
+            nombre: "1. Introducción motivante y explicación del tema",
+            tiempo: 15,
+            actividades: [
+              "<strong>Recorrido por los Estilos y Dibujos en el Escenario:</strong> La docente explica visualmente la diferencia entre <em>danzas tradicionales/folklóricas</em>, <em>danzas populares</em> (las que baila la gente en fiestas como cumbia, salsa o merengue) y <em>danzas de salón</em> (bailes elegantes en pareja como vals o tango), y muestra en el pizarrón qué son los <em>diseños coreográficos</em> (las figuras vistas desde arriba: círculos, filas paralelas, parejas enlazadas o líneas diagonales). Todo el salón prueba el paso básico del vals y de la cumbia."
+            ]
+          },
+          {
+            nombre: "2. Trabajo individual",
+            tiempo: 22,
+            actividades: [
+              "<strong>Hoja de Trabajo «Álbum de Estilos de Danza y Diseños Coreográficos» (Portafolio):</strong> Cada estudiante completa su hoja impresa que contiene: a) Una tabla comparativa entre danza popular, danza de salón y danza tradicional; b) Tres recuadros para dibujar el diseño coreográfico (círculos, filas o parejas) de una danza guatemalteca, una latinoamericana y una del mundo; y c) Dos líneas escribiendo su opinión respetuosa sobre cuál estilo le gusta más y por qué."
+            ]
+          },
+          {
+            nombre: "3. Trabajo grupal",
+            tiempo: 18,
+            actividades: [
+              "<strong>Estaciones de Estilos del Mundo (Grupos de 4):</strong> Cada equipo prepara una demostración breve mostrando dos estilos distintos con sus diseños coreográficos (por ejemplo: iniciar en fila tradicional guatemalteca con paso de Son y cambiar a parejas en círculo bailando paso básico de Cumbia o Vals)."
+            ]
+          },
+          {
+            nombre: "4. Plenaria y actividad sugerida",
+            tiempo: 15,
+            actividades: [
+              "<strong>Muestra Final de Estilos y Revisión Completa del Portafolio de Danza:</strong> Cada equipo presenta su muestra comparativa (completa los 25 pts del Proyecto 1) y los compañeros comentan con respeto qué diseños coreográficos observaron. La docente verifica el portafolio físico completo de Danza (25 pts).",
+              "<strong>Actividad Sugerida — «El Mapa del Mundo en el Salón»:</strong> Asignar cada esquina del salón a una región (Esquina 1: Guatemala - Son; Esquina 2: Caribe/Latinoamérica - Salsa/Cumbia; Esquina 3: Europa - Vals; Esquina 4: Libre/Moderno). Al cambiar la música, los estudiantes se desplazan a la esquina correspondiente y bailan ese estilo."
+            ]
+          }
+        ],
+        evaluacion: [
+          { proyecto: "Proyecto 1 — Aplicación Práctica (Cierre: 9 pts)", detalle: "Muestra comparativa de estilos de danza y diseños coreográficos guatemaltecos, latinoamericanos y del mundo (completa 25 pts)." },
+          { proyecto: "Proyecto 2 — Portafolio Físico (Cierre: 10 pts)", detalle: "Hoja «Álbum de Estilos y Diseños Coreográficos» (5 pts) y cierre ordenado de todas las evidencias (5 pts) (completa 25 pts)." }
+        ]
+      }
+    ];
+
+    // Estado de navegación
+    const state = {
+      danzaSelected: 1,
+      danzaShowAll: false
+    };
+
+    function renderLessonCard(plan, totalClases, showNavControls = true) {
+      const isEnsayo = plan.fase === "Ensayo";
+      const phaseBadgeClass = isEnsayo
+        ? "bg-[#FACC15] text-[#15368A]"
+        : "bg-blue-100 text-[#15368A] border border-blue-200";
+
+      const areaKey = plan.area.toLowerCase();
+
+      const momentosHtml = plan.momentos.map((m, idx) => {
+        const listItems = m.actividades.map(act => `<li class="leading-relaxed">${act}</li>`).join('');
+        return `
+          <tr class="${idx % 2 === 1 ? 'bg-slate-50/70' : 'bg-white'} hover:bg-blue-50/30 transition">
+            <td class="py-3.5 px-4 border-r border-slate-200 align-top w-56 sm:w-64">
+              <div class="font-extrabold text-[#15368A] text-xs sm:text-sm">${m.nombre}</div>
+              <button type="button" onclick="resetTimer(${m.tiempo})" class="no-print mt-1.5 inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded bg-blue-50 text-[#3B66B3] hover:bg-[#15368A] hover:text-[#FACC15] transition cursor-pointer" title="Cargar ${m.tiempo} min en el reloj superior">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                ${m.tiempo} min
+              </button>
+              <span class="hidden print:inline-block mt-1 text-xs font-bold text-slate-600">${m.tiempo} min</span>
+            </td>
+            <td class="py-3.5 px-4 align-top text-xs sm:text-sm text-slate-700">
+              <ul class="list-disc pl-4 space-y-1.5">
+                ${listItems}
+              </ul>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      const materialesHtml = plan.materiales.map(mat => `
+        <li class="flex items-start gap-2 text-xs sm:text-sm text-slate-700">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#15368A] mt-2 flex-shrink-0"></span>
+          <span>${mat}</span>
+        </li>
+      `).join('');
+
+      const evalHtml = plan.evaluacion.map(ev => `
+        <div class="bg-white border border-slate-200 border-l-4 border-l-[#FACC15] rounded-lg p-3">
+          <div class="text-xs font-extrabold italic uppercase text-[#15368A] mb-1">${ev.proyecto}</div>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${ev.detalle}</p>
+        </div>
+      `).join('');
+
+      const habilidadesHtml = (plan.habilidadesBlandas || []).map(hab => `
+        <li class="flex items-start gap-2 text-xs sm:text-sm text-slate-700">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#3B66B3] mt-2 flex-shrink-0"></span>
+          <span>${hab}</span>
+        </li>
+      `).join('');
+
+      const coveyHtml = plan.habitoCovey ? `
+        <div class="bg-white border border-slate-200 border-l-4 border-l-[#15368A] rounded-lg p-3.5 flex flex-col justify-between">
+          <div>
+            <div class="inline-flex items-center gap-1.5 bg-[#15368A] text-[#FACC15] text-[11px] font-extrabold italic uppercase px-2.5 py-0.5 rounded mb-1.5">
+              <span>${plan.habitoCovey.titulo}</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              <strong class="text-[#15368A]">¿Por qué aplica?</strong> ${plan.habitoCovey.explicacion}
+            </p>
+          </div>
+        </div>
+      ` : '';
+
+      const navFooterHtml = showNavControls ? `
+        <div class="mt-6 pt-4 border-t border-slate-200 flex items-center justify-between gap-3 no-print">
+          <button
+            type="button"
+            onclick="selectClase('${areaKey}', ${plan.clase - 1})"
+            ${plan.clase === 1 ? 'disabled' : ''}
+            class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold italic flex items-center gap-1.5 transition ${plan.clase === 1 ? 'bg-slate-100 text-slate-400 cursor-not-allowed' : 'bg-[#3B66B3] hover:bg-[#15368A] text-white cursor-pointer shadow-2xs'}"
+          >
+            ← Clase Anterior
+          </button>
+          <span class="text-xs font-extrabold italic uppercase text-slate-500">
+            ${plan.area} • Clase ${plan.clase} de ${totalClases}
+          </span>
+          <button
+            type="button"
+            onclick="selectClase('${areaKey}', ${plan.clase + 1})"
+            ${plan.clase === totalClases ? 'disabled' : ''}
+            class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold italic flex items-center gap-1.5 transition ${plan.clase === totalClases ? 'bg-slate-100 text-slate-400 cursor-not-allowed' : 'bg-[#15368A] hover:bg-[#0F2766] text-[#FACC15] cursor-pointer shadow-2xs'}"
+          >
+            Siguiente Clase →
+          </button>
+        </div>
+      ` : '';
+
+      return `
+        <article class="montano-card p-5 sm:p-7">
+          <!-- Cabecera de la Clase -->
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-4 border-b border-slate-200 mb-5">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                <span class="bg-[#15368A] text-white text-xs font-extrabold italic uppercase px-3 py-1 rounded-md">
+                  ${plan.area.toUpperCase()} • CLASE ${plan.clase}
+                </span>
+                <span class="text-xs font-extrabold uppercase px-2.5 py-1 rounded-md ${phaseBadgeClass}">
+                  ${plan.fase}
+                </span>
+                <span class="text-xs font-bold text-slate-600 bg-slate-100 border border-slate-200 px-2.5 py-1 rounded-md">
+                  Duración: 70 minutos
+                </span>
+              </div>
+              <h3 class="text-lg sm:text-2xl font-extrabold text-[#15368A] tracking-tight">
+                ${plan.tema}
+              </h3>
+            </div>
+          </div>
+
+          <!-- Datos Curriculares Oficiales -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-3.5 mb-4">
+            <div class="bg-blue-50/60 border border-blue-200 border-l-4 border-l-[#15368A] rounded-lg p-3.5">
+              <div class="text-[11px] font-extrabold italic uppercase text-[#15368A] mb-1">Competencia</div>
+              <p class="text-xs sm:text-sm text-slate-800 font-medium leading-relaxed">${plan.competencia}</p>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 border-l-4 border-l-[#3B66B3] rounded-lg p-3.5">
+              <div class="text-[11px] font-extrabold italic uppercase text-[#3B66B3] mb-1">Indicador de Logro</div>
+              <p class="text-xs sm:text-sm text-slate-800 font-medium leading-relaxed">${plan.indicador}</p>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 border-l-4 border-l-[#FACC15] rounded-lg p-3.5">
+              <div class="text-[11px] font-extrabold italic uppercase text-[#15368A] mb-1">Contenido Dosificado</div>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${plan.contenido}</p>
+            </div>
+          </div>
+
+          <!-- Formación Socioemocional: Habilidades Blandas y 7 Hábitos de Franklin Covey -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-3.5 mb-5 bg-slate-50/90 border border-slate-200 rounded-xl p-4">
+            <div class="bg-white border border-slate-200 border-l-4 border-l-[#3B66B3] rounded-lg p-3.5">
+              <div class="flex items-center gap-1.5 text-[11px] font-extrabold italic uppercase text-[#15368A] mb-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-[#3B66B3]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+                <span>Competencias / Habilidades Blandas a Desarrollar</span>
+              </div>
+              <ul class="space-y-1">
+                ${habilidadesHtml}
+              </ul>
+            </div>
+            ${coveyHtml}
+          </div>
+
+          <!-- Materiales Necesarios -->
+          <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-4 mb-5">
+            <div class="flex items-center gap-2 text-xs sm:text-sm font-extrabold italic uppercase text-[#15368A] mb-2">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-[#15368A]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+              </svg>
+              <span>Materiales Necesarios para la Clase</span>
+            </div>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1.5">
+              ${materialesHtml}
+            </ul>
+          </div>
+
+          <!-- Tabla de los 4 Momentos Metodológicos (70 minutos) -->
+          <div class="mb-5">
+            <h4 class="text-xs sm:text-sm font-extrabold italic uppercase text-[#15368A] mb-2.5 flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#FACC15] border border-[#15368A]"></span>
+              Secuencia Didáctica Detallada — 4 Momentos Metodológicos (Total: 70 Minutos)
+            </h4>
+            <div class="overflow-x-auto rounded-xl border border-slate-200 shadow-2xs">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-[#15368A] text-white text-xs uppercase italic">
+                    <th class="py-3 px-4 font-extrabold border-r border-white/15">Momento y Tiempo</th>
+                    <th class="py-3 px-4 font-extrabold text-[#FACC15]">Desarrollo Paso a Paso de Actividades y Sugerencias</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200">
+                  ${momentosHtml}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Bloque de Evaluación y Proyecto Asignado -->
+          <div class="bg-blue-50/70 border border-blue-200 rounded-xl p-4">
+            <div class="flex items-center gap-2 text-xs sm:text-sm font-extrabold italic uppercase text-[#15368A] mb-2.5">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-[#15368A]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path d="M9 11l3 3L22 4"></path>
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+              </svg>
+              <span>Evaluación y Vinculación a Proyectos (25 Pts C/U)</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              ${evalHtml}
+            </div>
+          </div>
+
+          ${navFooterHtml}
+        </article>
+      `;
+    }
+
+
+    // Renderiza la barra de botones numerados en orden para cada área
+    function renderSelectorBar(areaKey) {
+      const list = planesDanza;
+      const selected = state.danzaSelected;
+      const showAll = state.danzaShowAll;
+      const barEl = document.getElementById(`${areaKey}-selector-bar`);
+
+      barEl.innerHTML = list.map(item => {
+        const isSelected = !showAll && item.clase === selected;
+        const isEnsayo = item.fase === 'Ensayo';
+        let btnClass = '';
+
+        if (isSelected) {
+          btnClass = 'bg-[#15368A] text-[#FACC15] border-2 border-[#15368A] shadow-sm';
+        } else if (isEnsayo) {
+          btnClass = 'bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-300';
+        } else {
+          btnClass = 'bg-slate-50 hover:bg-blue-50 text-[#15368A] border border-slate-200';
+        }
+
+        return `
+          <button
+            type="button"
+            onclick="selectClase('${areaKey}', ${item.clase})"
+            class="p-2.5 rounded-xl text-left transition cursor-pointer flex flex-col justify-between ${btnClass}"
+          >
+            <div class="flex items-center justify-between w-full mb-0.5">
+              <span class="text-xs font-extrabold italic uppercase">Clase ${item.clase}</span>
+              <span class="text-[10px] font-bold px-1.5 py-0.2 rounded ${isSelected ? 'bg-[#FACC15] text-[#15368A]' : (isEnsayo ? 'bg-amber-200/80 text-amber-900' : 'bg-blue-100 text-[#15368A]')}">
+                ${item.fase}
+              </span>
+            </div>
+            <span class="text-[11px] font-medium line-clamp-1 ${isSelected ? 'text-white' : 'text-slate-600'}">
+              ${item.tema}
+            </span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    // Renderiza las tarjetas de clase del área
+    function renderAreaPlans(areaKey) {
+      const list = planesDanza;
+      const selected = state.danzaSelected;
+      const showAll = state.danzaShowAll;
+      const container = document.getElementById(`${areaKey}-plan-container`);
+      const allBtn = document.getElementById(`btn-all-${areaKey}`);
+
+      renderSelectorBar(areaKey);
+
+      if (showAll) {
+        allBtn.textContent = "Ver una clase a la vez";
+        allBtn.className = "text-xs font-bold px-3 py-1.5 rounded-lg bg-[#15368A] text-[#FACC15] transition cursor-pointer";
+        container.innerHTML = list.map(p => renderLessonCard(p, list.length, false)).join('');
+      } else {
+        allBtn.textContent = `Ver todas (${list.length} clases)`;
+        allBtn.className = "text-xs font-bold px-3 py-1.5 rounded-lg border border-[#15368A] text-[#15368A] hover:bg-blue-50 transition cursor-pointer";
+        const currentPlan = list.find(p => p.clase === selected) || list[0];
+        container.innerHTML = renderLessonCard(currentPlan, list.length, true);
+      }
+    }
+
+    function selectClase(areaKey, claseNum) {
+      const max = planesDanza.length;
+      if (claseNum < 1 || claseNum > max) return;
+
+      state.danzaSelected = claseNum;
+      state.danzaShowAll = false;
+      renderAreaPlans(areaKey);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleShowAll(areaKey) {
+      state.danzaShowAll = !state.danzaShowAll;
+      renderAreaPlans(areaKey);
+    }
+
+    // Renderiza la vista imprimible con todas las clases en orden, evaluación y recuperación
+    function renderPrintAllView() {
+      const printContainer = document.getElementById('print-all-container');
+      const danzaHeader = `
+        <div class="bg-[#15368A] text-white px-5 py-3 rounded-xl font-extrabold italic uppercase text-base sm:text-lg tracking-wide">
+          SECCIÓN 1: PLANIFICACIÓN DIARIA DE DANZA — SEGUNDO BÁSICO (CLASES 1 A 8)
+        </div>
+      `;
+      const evalHeader = `
+        <div class="bg-[#15368A] text-white px-5 py-3 rounded-xl font-extrabold italic uppercase text-base sm:text-lg tracking-wide mt-8">
+          SECCIÓN 2: DISTRIBUCIÓN DE EVALUACIÓN — DANZA (100 PTS)
+        </div>
+      `;
+      const recHeader = `
+        <div class="bg-[#15368A] text-white px-5 py-3 rounded-xl font-extrabold italic uppercase text-base sm:text-lg tracking-wide mt-8">
+          SECCIÓN 3: TAREAS DE RECUPERACIÓN DETALLADAS — DANZA (25 PTS C/U)
+        </div>
+      `;
+
+      const danzaCards = planesDanza.map(p => renderLessonCard(p, planesDanza.length, false)).join('');
+      const evalDanzaClone = document.getElementById('view-evaluacion-danza').innerHTML;
+      const recDanzaClone = document.getElementById('rec-block-danza').outerHTML;
+
+      printContainer.innerHTML = danzaHeader + danzaCards + evalHeader + evalDanzaClone + recHeader + recDanzaClone;
+    }
+
+    // Cambio de pestañas principales
+    function switchTab(tabName) {
+      const views = ['danza', 'evaluacion-danza', 'recuperacion', 'imprimir'];
+      views.forEach(v => {
+        const viewEl = document.getElementById(`view-${v}`);
+        const tabEl = document.getElementById(`tab-${v}`);
+        if (v === tabName) {
+          viewEl.classList.remove('hidden');
+          tabEl.classList.remove('tab-inactive');
+          tabEl.classList.add('tab-active');
+        } else {
+          viewEl.classList.add('hidden');
+          tabEl.classList.remove('tab-active');
+          tabEl.classList.add('tab-inactive');
+        }
+      });
+    }
+
+    // Temporizador de clase para pizarra digital (70 min)
+    let timerSeconds = 70 * 60;
+    let timerInterval = null;
+
+    function updateTimerDisplay() {
+      const mins = Math.floor(timerSeconds / 60);
+      const secs = timerSeconds % 60;
+      const display = document.getElementById('timerDisplay');
+      display.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+      if (timerSeconds <= 60 && timerSeconds > 0) {
+        display.classList.add('text-red-600');
+      } else {
+        display.classList.remove('text-red-600');
+      }
+    }
+
+    function toggleTimer() {
+      const btn = document.getElementById('timerToggleBtn');
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        btn.textContent = 'Iniciar';
+      } else {
+        btn.textContent = 'Pausar';
+        timerInterval = setInterval(() => {
+          if (timerSeconds > 0) {
+            timerSeconds--;
+            updateTimerDisplay();
+          } else {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            btn.textContent = 'Iniciar';
+          }
+        }, 1000);
+      }
+    }
+
+    function resetTimer(minutes) {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        document.getElementById('timerToggleBtn').textContent = 'Iniciar';
+      }
+      timerSeconds = minutes * 60;
+      updateTimerDisplay();
+    }
+
+    // Pantalla completa
+    function toggleFullScreen() {
+      const btnText = document.getElementById('fullscreenText');
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().then(() => {
+          btnText.textContent = 'Salir Pantalla Completa';
+        }).catch(() => {});
+      } else {
+        if (document.exitFullscreen) {
+          document.exitFullscreen().then(() => {
+            btnText.textContent = 'Pantalla Completa';
+          }).catch(() => {});
+        }
+      }
+    }
+
+    document.addEventListener('fullscreenchange', () => {
+      const btnText = document.getElementById('fullscreenText');
+      if (!document.fullscreenElement) {
+        btnText.textContent = 'Pantalla Completa';
+      }
+    });
+
+    // Inicializar pizarra digital al cargar
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAreaPlans('danza');
+      renderPrintAllView();
+      updateTimerDisplay();
+    });
+  </script>
+</body>
+</html>
